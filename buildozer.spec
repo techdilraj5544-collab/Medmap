@@ -1,6 +1,4 @@
 [app]
-android.accept_sdk_license = True
-android.skip_update = False
 title = MedMap
 package.name = medmap
 package.domain = org.medmap
@@ -15,7 +13,9 @@ fullscreen = 0
 android.permissions = INTERNET,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
 android.api = 35
 android.minapi = 23
-android.archs = arm64-v8a,armeabi-v7a
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+android.skip_update = True
 
 [buildozer]
 log_level = 2
