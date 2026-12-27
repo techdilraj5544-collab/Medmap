@@ -1,4 +1,5 @@
 [app]
+android.build_tools_version = 35.0.0
 icon.filename = %(source.dir)s/icon.png
 title = MedMap
 package.name = medmap
