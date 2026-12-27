@@ -1,4 +1,5 @@
 [app]
+icon.filename = %(source.dir)s/icon.png
 title = MedMap
 package.name = medmap
 package.domain = org.medmap
