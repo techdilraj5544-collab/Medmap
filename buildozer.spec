@@ -1,4 +1,6 @@
 [app]
+android.accept_sdk_license = True
+android.skip_update = False
 title = MedMap
 package.name = medmap
 package.domain = org.medmap
