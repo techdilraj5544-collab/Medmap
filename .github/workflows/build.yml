@@ -11,15 +11,25 @@ jobs:
       - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Build APK
+      - name: Build MedMap
         run: |
           docker run --rm \
             --entrypoint /bin/bash \
             -v "$PWD":/home/user/hostcwd \
             kivy/buildozer:latest -c '
+              set -e
+              cd /home/user/hostcwd
+
               buildozer android debug || true
+
               SDK="$HOME/.buildozer/android/platform/android-sdk"
-              yes | "$SDK/tools/bin/sdkmanager" "build-tools;35.0.0" "platform-tools" "platforms;android-35"
+
+              "$SDK/tools/bin/sdkmanager" \
+                --sdk_root="$SDK" \
+                "build-tools;35.0.0" \
+                "platforms;android-35" \
+                "platform-tools"
+
               buildozer android debug
             '
 
