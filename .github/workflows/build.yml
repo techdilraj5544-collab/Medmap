@@ -11,12 +11,9 @@ jobs:
       - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Update Buildozer image
-        run: docker pull kivy/buildozer:latest
-
       - name: Build APK
         run: |
-          docker run --rm \
+          yes | docker run -i --rm \
             -v "$PWD":/home/user/hostcwd \
             kivy/buildozer:latest android debug
 
