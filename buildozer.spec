@@ -5,7 +5,7 @@ package.domain = org.medmap
 source.dir = .
 source.include_exts = py,png,jpg,kv
 version = 1.0
-requirements = python3,kivy,requests
+requirements = python3,kivy,requests,charset-normalizer==2.1.1
 icon.filename = %(source.dir)s/icon.png
 orientation = portrait
 fullscreen = 0
