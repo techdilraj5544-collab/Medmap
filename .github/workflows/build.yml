@@ -8,11 +8,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project files
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Build APK
         run: |
+          cat > pin_tools.py <<'PY'
+          from pathlib import Path
+          import buildozer.targets.android as android
+
+          path = Path(android.__file__)
+          source = path.read_text()
+
+          old = "sorted(available_v_build_tools)[-1]"
+          new = 'next(v for v in available_v_build_tools if str(v) == "35.0.0")'
+
+          if source.count(old) != 1:
+              raise SystemExit("Buildozer version differs; patch not applied.")
+
+          path.write_text(source.replace(old, new, 1))
+          print("Build tools pinned to 35.0.0")
+          PY
+
           docker run --rm \
             --entrypoint /bin/bash \
             -e HOME=/home/user \
@@ -20,6 +36,7 @@ jobs:
             kivy/buildozer:latest -c '
               set -e
               cd /home/user/hostcwd
+              python pin_tools.py
               buildozer android debug
             '
 
