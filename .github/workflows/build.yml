@@ -14,30 +14,12 @@ jobs:
       - name: Build APK
         run: |
           docker run --rm \
-            --user user \
             --entrypoint /bin/bash \
+            -e HOME=/home/user \
             -v "$PWD":/home/user/hostcwd \
             kivy/buildozer:latest -c '
               set -e
               cd /home/user/hostcwd
-
-              python - <<'"'"'PY'"'"'
-          import buildozer.targets.android as android
-          from pathlib import Path
-
-          path = Path(android.__file__)
-          source = path.read_text()
-          old = "build_tools_versions.append(parse(version))"
-          new = (
-              "if not parse(version).is_prerelease:\n"
-              "                build_tools_versions.append(parse(version))"
-          )
-          if source.count(old) != 1:
-              raise SystemExit("Buildozer source changed; patch not applied.")
-          path.write_text(source.replace(old, new))
-          print("Prerelease build tools excluded.")
-          PY
-
               buildozer android debug
             '
 
